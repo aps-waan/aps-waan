@@ -1,301 +1,125 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="100%" height="100%">
   <defs>
-    <!-- Light Tech Canvas Gradients -->
-    <linearGradient id="bgGradLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#f8fafc" />
-      <stop offset="50%" stop-color="#f1f5f9" />
-      <stop offset="100%" stop-color="#e2e8f0" />
-    </linearGradient>
-
-    <!-- Deep Cyan to Slate Indigo Gradient -->
-    <linearGradient id="cyanIndigoLight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7">
-        <animate attributeName="stop-color" values="#0284c7;#0e7490;#4338ca;#0284c7" dur="8s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="50%" stop-color="#0e7490">
-        <animate attributeName="stop-color" values="#0e7490;#4338ca;#0284c7;#0e7490" dur="8s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" stop-color="#4338ca">
-        <animate attributeName="stop-color" values="#4338ca;#0284c7;#0e7490;#4338ca" dur="8s" repeatCount="indefinite" />
-      </stop>
-    </linearGradient>
-
-    <linearGradient id="cyanBarLight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284c7" />
-      <stop offset="100%" stop-color="#2563eb" />
-    </linearGradient>
-
-    <linearGradient id="emeraldBarLight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#059669" />
-      <stop offset="100%" stop-color="#0284c7" />
-    </linearGradient>
-
-    <linearGradient id="goldBarLight" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#d97706" />
-      <stop offset="100%" stop-color="#f59e0b" />
-    </linearGradient>
-
-    <linearGradient id="glassBorderLight" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="rgba(14, 116, 144, 0.4)" />
-      <stop offset="50%" stop-color="rgba(203, 213, 225, 0.6)" />
-      <stop offset="100%" stop-color="rgba(67, 56, 202, 0.3)" />
-    </linearGradient>
-
-    <!-- Moving Radar Beam Gradient (Light) -->
-    <linearGradient id="radarBeamLight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="rgba(14, 116, 144, 0)" />
-      <stop offset="80%" stop-color="rgba(14, 116, 144, 0.05)" />
-      <stop offset="100%" stop-color="rgba(14, 116, 144, 0.2)" />
-    </linearGradient>
-
-    <!-- Precision Blueprint Grid -->
-    <pattern id="techGridLight" width="30" height="30" patternUnits="userSpaceOnUse">
-      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(14, 116, 144, 0.05)" stroke-width="1" />
-      <circle cx="30" cy="30" r="0.8" fill="rgba(14, 116, 144, 0.25)" />
-    </pattern>
-
-    <!-- Filters -->
-    <filter id="softGlowLight" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="3" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
-    </filter>
-    <filter id="ambientLightMode" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="60" />
-    </filter>
+    <style>
+      .font-serif { font-family: Georgia, "Newsreader", Cambria, "Times New Roman", serif; }
+      .font-sans { font-family: system-ui, -apple-system, "Inter", "Segoe UI", Roboto, sans-serif; }
+      .font-mono { font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", Menlo, monospace; }
+    </style>
   </defs>
 
-  <style>
-    .font-sans {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Helvetica, sans-serif;
-    }
-    .font-mono {
-      font-family: ui-monospace, SFMono-Regular, "JetBrains Mono", "Fira Code", Menlo, Consolas, monospace;
-    }
-    
-    @keyframes pulseBeaconLight {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.35; transform: scale(0.85); }
-    }
-    @keyframes scanlineAnimLight {
-      0% { transform: translateY(-100px); }
-      100% { transform: translateY(400px); }
-    }
-    @keyframes shimmerBarWidthLight {
-      0%, 100% { opacity: 0.92; }
-      50% { opacity: 1; filter: drop-shadow(0 0 4px rgba(2, 132, 199, 0.5)); }
-    }
-    
-    .pulse-light {
-      animation: pulseBeaconLight 2.5s infinite ease-in-out;
-      transform-origin: center;
-    }
-    .scanline-light {
-      animation: scanlineAnimLight 7s infinite linear;
-    }
-    .glow-bar-light {
-      animation: shimmerBarWidthLight 3s infinite ease-in-out;
-    }
-    @keyframes waveAnimLight {
-      0% { stroke-dashoffset: 432; opacity: 0.3; }
-      50% { opacity: 0.85; }
-      100% { stroke-dashoffset: 0; opacity: 0.3; }
-    }
-    @keyframes cycle1Light { 0%, 28% { opacity: 1; } 33%, 95% { opacity: 0; } 100% { opacity: 1; } }
-    @keyframes cycle2Light { 0%, 28% { opacity: 0; } 33%, 61% { opacity: 1; } 66%, 100% { opacity: 0; } }
-    @keyframes cycle3Light { 0%, 61% { opacity: 0; } 66%, 95% { opacity: 1; } 100% { opacity: 0; } }
-    @keyframes blinkCLight { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-    .wave-pulse-light { animation: waveAnimLight 3.5s infinite linear; }
-    .cmd-1-light { animation: cycle1Light 9s infinite; }
-    .cmd-2-light { animation: cycle2Light 9s infinite; }
-    .cmd-3-light { animation: cycle3Light 9s infinite; }
-    .cursor-blink-light { animation: blinkCLight 0.8s infinite; }
-  </style>
+  <!-- Warm Ivory Paper Background -->
+  <rect width="1200" height="370" rx="14" fill="#FAF9F6" />
+  <rect width="1200" height="370" rx="14" fill="none" stroke="#E2DFD7" stroke-width="1.5" />
 
-  <!-- Container Base -->
-  <rect width="1200" height="380" rx="14" fill="url(#bgGradLight)" stroke="rgba(148, 163, 184, 0.35)" stroke-width="1.2" />
+  <!-- Subtle Top Brass Rule -->
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="#9A7B2C" opacity="0.85" />
 
-  <!-- Ambient Light Orbs -->
-  <circle cx="160" cy="110" r="160" fill="#38bdf8" opacity="0.12" filter="url(#ambientLightMode)" />
-  <circle cx="1060" cy="270" r="190" fill="#818cf8" opacity="0.12" filter="url(#ambientLightMode)" />
-  <circle cx="640" cy="50" r="130" fill="#22d3ee" opacity="0.08" filter="url(#ambientLightMode)" />
-
-  <!-- Grid Matrix -->
-  <rect width="1200" height="380" rx="14" fill="url(#techGridLight)" />
-
-  <!-- Animated Radar Scanline -->
-  <g class="scanline-light">
-    <rect x="0" y="0" width="1200" height="70" fill="url(#radarBeamLight)" opacity="0.7" />
-    <line x1="0" y1="70" x2="1200" y2="70" stroke="rgba(14, 116, 144, 0.45)" stroke-width="1" />
+  <!-- Top Institutional Metadata Bar -->
+  <g transform="translate(48, 28)">
+    <text x="0" y="10" fill="#64748B" class="font-mono" font-size="10" font-weight="600" letter-spacing="1.4">CHITKARA UNIVERSITY  ·  BBA FINTECH (8.76 CGPA)</text>
+    <text x="360" y="10" fill="#CBD5E1" class="font-mono" font-size="10">|</text>
+    <text x="378" y="10" fill="#1E3A5F" class="font-mono" font-size="10" font-weight="600" letter-spacing="1">FINTECH &amp; AI INTERN, RANK SPIDERS</text>
+    <text x="1104" y="10" text-anchor="end" fill="#9A7B2C" class="font-mono" font-size="10" font-weight="700" letter-spacing="1">APS-WAAN.VERCEL.APP</text>
   </g>
+  <line x1="48" y1="50" x2="1152" y2="50" stroke="#E2DFD7" stroke-width="1" />
 
-  <!-- Corner Precision Reticles -->
-  <path d="M 18 32 L 18 18 L 32 18" stroke="rgba(14, 116, 144, 0.6)" stroke-width="1.5" fill="none" />
-  <path d="M 1182 32 L 1182 18 L 1168 18" stroke="rgba(14, 116, 144, 0.6)" stroke-width="1.5" fill="none" />
-  <path d="M 18 348 L 18 362 L 32 362" stroke="rgba(14, 116, 144, 0.6)" stroke-width="1.5" fill="none" />
-  <path d="M 1182 348 L 1182 362 L 1168 362" stroke="rgba(14, 116, 144, 0.6)" stroke-width="1.5" fill="none" />
+  <!-- LEFT COLUMN: EXECUTIVE THESIS -->
+  <g transform="translate(48, 76)">
+    <!-- Brass Rule + Eyebrow -->
+    <rect x="0" y="5" width="28" height="2" fill="#9A7B2C" />
+    <text x="38" y="10" fill="#9A7B2C" class="font-sans" font-size="11" font-weight="700" letter-spacing="2">DATA &amp; BI ANALYST  ·  STRATEGIC FINANCE  ·  AI</text>
 
-  <!-- Top System Telemetry Strip -->
-  <g transform="translate(48, 24)">
-    <circle cx="4" cy="4" r="3.5" fill="#059669" class="pulse-light" filter="url(#softGlowLight)" />
-    <text x="16" y="7.5" fill="#64748b" class="font-mono" font-size="9.5" font-weight="700" letter-spacing="1.5">SYS_STATUS: ONLINE</text>
-    <text x="170" y="7.5" fill="#cbd5e1" class="font-mono" font-size="9.5">•</text>
-    <text x="185" y="7.5" fill="#64748b" class="font-mono" font-size="9.5" font-weight="700" letter-spacing="1.5">CHITKARA UNIV // BBA FINTECH</text>
-    <text x="405" y="7.5" fill="#cbd5e1" class="font-mono" font-size="9.5">•</text>
-    <text x="420" y="7.5" fill="#0284c7" class="font-mono" font-size="9.5" font-weight="700" letter-spacing="1.5">APS-WAAN.VERCEL.APP</text>
-  </g>
-
-  <!-- ================= LEFT COLUMN: HERO IDENTITY ================= -->
-  <g transform="translate(48, 62)">
-    
-    <!-- Category Pill Tag -->
-    <g transform="translate(0, 0)">
-      <rect width="270" height="24" rx="12" fill="rgba(14, 116, 144, 0.09)" stroke="rgba(14, 116, 144, 0.35)" stroke-width="1" />
-      <circle cx="12" cy="12" r="3" fill="#0284c7" class="pulse-light" />
-      <text x="24" y="15.5" fill="#0e7490" class="font-mono" font-size="9.5" font-weight="700" letter-spacing="1.5">DATA &amp; BI ANALYST // FINTECH</text>
-    </g>
-
-    <!-- Main Name Title -->
-    <text x="0" y="68" fill="#0f172a" class="font-sans" font-size="44" font-weight="800" letter-spacing="-0.8">
+    <!-- Editorial Serif Name -->
+    <text x="0" y="62" fill="#0F2342" class="font-serif" font-size="44" font-weight="700" letter-spacing="-0.5">
       Agampreet Singh Waan
     </text>
 
-    <!-- Dynamic Animated Gradient Sub-Headline -->
-    <text x="0" y="104" fill="url(#cyanIndigoLight)" class="font-sans" font-size="18" font-weight="700" letter-spacing="0.3">
-      Business Intelligence • FinTech Systems • Commercial Web
+    <!-- Italic Serif Subtitle -->
+    <text x="0" y="96" fill="#1E3A5F" class="font-serif" font-style="italic" font-size="20" font-weight="400">
+      Corporate Financial Modeling, Business Intelligence &amp; Applied AI
     </text>
 
-    <!-- Clear Value Proposition Copy -->
-    <text x="0" y="136" fill="#475569" class="font-sans" font-size="14" font-weight="500" letter-spacing="0.1">
-      Engineering data products, relational SQL pipelines, and Power BI dashboards
+    <!-- Executive Summary -->
+    <text x="0" y="132" fill="#334155" class="font-sans" font-size="14" font-weight="400">
+      Constructing integrated 3-statement financial models, M&amp;A valuations, and SQL/Power BI
     </text>
-    <text x="0" y="157" fill="#475569" class="font-sans" font-size="14" font-weight="500" letter-spacing="0.1">
-      alongside live commercial client web storefronts (Shopify, WordPress &amp; React).
+    <text x="0" y="154" fill="#334155" class="font-sans" font-size="14" font-weight="400">
+      pipelines alongside quantitative risk engines and AI-assisted analytical workflows.
     </text>
 
-    <!-- ================= SPEC PILLS ROW 1 ================= -->
-    <g transform="translate(0, 192)">
-      <!-- Pill 1: SQL & BI -->
+    <!-- Clean Credential Pills -->
+    <g transform="translate(0, 188)">
       <g transform="translate(0, 0)">
-        <rect width="175" height="32" rx="8" fill="#ffffff" stroke="url(#glassBorderLight)" stroke-width="1" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.05))" />
-        <circle cx="16" cy="16" r="3.5" fill="#0284c7" />
-        <text x="28" y="20" fill="#1e293b" class="font-mono" font-size="10.5" font-weight="600">SQL &amp; Power BI / DAX</text>
+        <rect width="154" height="32" rx="6" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1" />
+        <circle cx="14" cy="16" r="3" fill="#0F2342" />
+        <text x="24" y="20" fill="#1E293B" class="font-sans" font-size="11.5" font-weight="600">SQL · Power BI · DAX</text>
       </g>
-
-      <!-- Pill 2: FinTech & Risk -->
-      <g transform="translate(187, 0)">
-        <rect width="180" height="32" rx="8" fill="#ffffff" stroke="url(#glassBorderLight)" stroke-width="1" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.05))" />
-        <circle cx="16" cy="16" r="3.5" fill="#d97706" />
-        <text x="28" y="20" fill="#1e293b" class="font-mono" font-size="10.5" font-weight="600">Quant Risk &amp; Sharpe/VaR</text>
+      <g transform="translate(166, 0)">
+        <rect width="160" height="32" rx="6" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1" />
+        <circle cx="14" cy="16" r="3" fill="#9A7B2C" />
+        <text x="24" y="20" fill="#1E293B" class="font-sans" font-size="11.5" font-weight="600">FP&amp;A · M&amp;A Valuation</text>
       </g>
-
-      <!-- Pill 3: E-Commerce Storefronts -->
-      <g transform="translate(379, 0)">
-        <rect width="188" height="32" rx="8" fill="#ffffff" stroke="url(#glassBorderLight)" stroke-width="1" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.05))" />
-        <circle cx="16" cy="16" r="3.5" fill="#059669" />
-        <text x="28" y="20" fill="#1e293b" class="font-mono" font-size="10.5" font-weight="600">Shopify • WP • React SPAs</text>
+      <g transform="translate(338, 0)">
+        <rect width="156" height="32" rx="6" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1" />
+        <circle cx="14" cy="16" r="3" fill="#14532D" />
+        <text x="24" y="20" fill="#1E293B" class="font-sans" font-size="11.5" font-weight="600">Python · Quant Risk</text>
       </g>
-    </g>
-
-    <!-- ================= SPEC PILLS ROW 2 ================= -->
-    <g transform="translate(0, 234)">
-      <!-- Pill 4: AI & Machine Intelligence -->
-      <g transform="translate(0, 0)">
-        <rect width="205" height="32" rx="8" fill="#ffffff" stroke="url(#glassBorderLight)" stroke-width="1" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.05))" />
-        <circle cx="16" cy="16" r="3.5" fill="#7c3aed" />
-        <text x="28" y="20" fill="#1e293b" class="font-mono" font-size="10.5" font-weight="600">AI Agents &amp; ML Data Cleaners</text>
+      <g transform="translate(0, 42)">
+        <rect width="186" height="32" rx="6" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1" />
+        <circle cx="14" cy="16" r="3" fill="#1E3A5F" />
+        <text x="24" y="20" fill="#1E293B" class="font-sans" font-size="11.5" font-weight="600">AI &amp; LLM Data Automation</text>
       </g>
-
-      <!-- Pill 5: Cloud & Web Ops -->
-      <g transform="translate(217, 0)">
-        <rect width="200" height="32" rx="8" fill="#ffffff" stroke="url(#glassBorderLight)" stroke-width="1" filter="drop-shadow(0 1px 2px rgba(0,0,0,0.05))" />
-        <circle cx="16" cy="16" r="3.5" fill="#0284c7" />
-        <text x="28" y="20" fill="#1e293b" class="font-mono" font-size="10.5" font-weight="600">Hostinger • cPanel • DNS Ops</text>
-      </g>
-
-      <!-- Pill 6: Verified Proof -->
-      <g transform="translate(429, 0)">
-        <rect width="138" height="32" rx="8" fill="rgba(14, 116, 144, 0.1)" stroke="rgba(14, 116, 144, 0.5)" stroke-width="1" />
-        <text x="14" y="20" fill="#0e7490" class="font-mono" font-size="10" font-weight="700" letter-spacing="1">PROD VERIFIED ↗</text>
+      <g transform="translate(198, 42)">
+        <rect width="190" height="32" rx="6" fill="#F3F1EC" stroke="#E2DFD7" stroke-width="1" />
+        <text x="14" y="20" fill="#0F2342" class="font-mono" font-size="10.5" font-weight="600">NASBA · PMI · MICROSOFT BI</text>
       </g>
     </g>
   </g>
 
-  <!-- ================= RIGHT COLUMN: INTERACTIVE HUD MODULE ================= -->
-  <g transform="translate(680, 52)">
-    <!-- Backdrop Glass Card -->
-    <rect width="472" height="278" rx="12" fill="#ffffff" stroke="url(#glassBorderLight)" stroke-width="1.2" filter="drop-shadow(0 4px 6px -1px rgba(0,0,0,0.08))" />
-    
-    <!-- HUD Card Header -->
-    <rect width="472" height="36" rx="12" fill="#f8fafc" />
-    <rect y="24" width="472" height="12" fill="#f8fafc" />
-    <line x1="0" y1="36" x2="472" y2="36" stroke="rgba(226, 232, 240, 0.9)" stroke-width="1" />
+  <!-- RIGHT COLUMN: INSTITUTIONAL PORTFOLIO BRIEF CARD -->
+  <g transform="translate(690, 74)">
+    <rect width="462" height="264" rx="10" fill="#FFFFFF" stroke="#E2DFD7" stroke-width="1.2" />
+    <rect width="462" height="3" rx="1.5" fill="#0F2342" />
 
-    <!-- Terminal Indicator Dots -->
-    <circle cx="20" cy="18" r="4.5" fill="#ef4444" opacity="0.9" />
-    <circle cx="35" cy="18" r="4.5" fill="#f59e0b" opacity="0.9" />
-    <circle cx="50" cy="18" r="4.5" fill="#10b981" opacity="0.9" />
+    <!-- Card Header -->
+    <text x="22" y="28" fill="#9A7B2C" class="font-sans" font-size="10" font-weight="700" letter-spacing="1.6">VERIFIED DELIVERABLES &amp; SCALE</text>
+    <text x="440" y="28" text-anchor="end" fill="#64748B" class="font-mono" font-size="10" font-weight="600">PORTFOLIO BRIEF</text>
+    <line x1="22" y1="40" x2="440" y2="40" stroke="#E2DFD7" stroke-width="1" />
 
-    <!-- Terminal Title -->
-    <text x="70" y="22" fill="#475569" class="font-mono" font-size="10.5" font-weight="700" letter-spacing="0.5">AP_TELEMETRY // LIVE PRODUCTION MATRIX</text>
-    <rect x="406" y="10" width="52" height="16" rx="4" fill="rgba(5, 150, 105, 0.12)" stroke="rgba(5, 150, 105, 0.4)" stroke-width="0.8" />
-    <text x="415" y="21.5" fill="#059669" class="font-mono" font-size="8.5" font-weight="700">LIVE</text>
-
-    <!-- HUD Content Rows -->
-    <g transform="translate(20, 52)">
-
-      <!-- ROW 1: Commercial Web Deliveries -->
-      <g transform="translate(0, 0)">
-        <text x="0" y="11" fill="#0f172a" class="font-mono" font-size="11" font-weight="700">Client Web (Shopify / WP / React)</text>
-        <text x="375" y="11" fill="#059669" class="font-mono" font-size="10" font-weight="700">ACTIVE</text>
-        <rect x="0" y="19" width="432" height="5" rx="2.5" fill="rgba(226, 232, 240, 0.8)" />
-        <rect x="0" y="19" width="432" height="5" rx="2.5" fill="url(#emeraldBarLight)" class="glow-bar-light" />
-      </g>
-
-      <!-- ROW 2: Power BI / SQL Intelligence -->
-      <g transform="translate(0, 42)">
-        <text x="0" y="11" fill="#0f172a" class="font-mono" font-size="11" font-weight="700">BI Analytics (Blinkit &amp; Amazon Dashboards)</text>
-        <text x="366" y="11" fill="#0284c7" class="font-mono" font-size="10" font-weight="700">138K+ ROWS</text>
-        <rect x="0" y="19" width="432" height="5" rx="2.5" fill="rgba(226, 232, 240, 0.8)" />
-        <rect x="0" y="19" width="432" height="5" rx="2.5" fill="url(#cyanBarLight)" class="glow-bar-light" />
-      </g>
-
-      <!-- ROW 3: Lucidity FinTech Engine -->
-      <g transform="translate(0, 84)">
-        <text x="0" y="11" fill="#0f172a" class="font-mono" font-size="11" font-weight="700">Lucidity Engine (VaR, Sharpe &amp; Monte Carlo)</text>
-        <text x="375" y="11" fill="#d97706" class="font-mono" font-size="10" font-weight="700">ACTIVE</text>
-        <rect x="0" y="19" width="432" height="5" rx="2.5" fill="rgba(226, 232, 240, 0.8)" />
-        <rect x="0" y="19" width="395" height="5" rx="2.5" fill="url(#goldBarLight)" class="glow-bar-light" />
-      </g>
-
-      <!-- ROW 4: Nexus AI Data Cleaning Pipeline -->
-      <g transform="translate(0, 126)">
-        <text x="0" y="11" fill="#0f172a" class="font-mono" font-size="11" font-weight="700">Nexus AI (Tabular Anomaly &amp; EDA Engine)</text>
-        <text x="382" y="11" fill="#7c3aed" class="font-mono" font-size="10" font-weight="700">v2 ACTIVE</text>
-        <rect x="0" y="19" width="432" height="5" rx="2.5" fill="rgba(226, 232, 240, 0.8)" />
-        <rect x="0" y="19" width="350" height="5" rx="2.5" fill="url(#cyanBarLight)" class="glow-bar-light" />
-      </g>
-
-      <!-- Animated Waveform & Cycling Terminal Command Feed -->
-      <g transform="translate(0, 154)">
-        <line x1="0" y1="0" x2="432" y2="0" stroke="rgba(226, 232, 240, 0.9)" stroke-width="1" />
-        <!-- Waveform EKG / FinTech Volatility Ticker -->
-        <path d="M 0 8 L 70 8 L 82 2 L 92 14 L 102 3 L 112 13 L 122 8 L 220 8 L 232 1 L 242 15 L 252 4 L 262 12 L 272 8 L 432 8" fill="none" stroke="#0284c7" stroke-width="1.2" opacity="0.6" stroke-dasharray="432" class="wave-pulse-light" />
-        
-        <g transform="translate(0, 24)">
-          <text x="0" y="8" fill="#64748b" class="font-mono" font-size="9" font-weight="700">EXEC &gt;</text>
-          <g transform="translate(48, 8)">
-            <text fill="#0284c7" class="font-mono cmd-1-light" font-size="9" font-weight="700">ap.exec("analyze_risk") // VaR (95%) | Sharpe: 2.14</text>
-            <text fill="#059669" class="font-mono cmd-2-light" font-size="9" font-weight="700">powerbi.render("blinkit_bi") // 8,500+ orders [OK]</text>
-            <text fill="#d97706" class="font-mono cmd-3-light" font-size="9" font-weight="700">sql.query("amazon_sales") // 130k rows partitioned</text>
-          </g>
-          <text x="395" y="8" fill="#0284c7" class="font-mono cursor-blink-light" font-size="10" font-weight="700">_</text>
-        </g>
-        
-        <g transform="translate(0, 44)">
-          <text x="0" y="8" fill="#64748b" class="font-mono" font-size="9" font-weight="700">STACK :</text>
-          <text x="48" y="8" fill="#0284c7" class="font-mono" font-size="9" font-weight="700">SQL • Power BI (DAX) • Python • React • Shopify • VPS</text>
-        </g>
-      </g>
+    <!-- Row 1 -->
+    <g transform="translate(22, 62)">
+      <text x="0" y="0" fill="#0F2342" class="font-sans" font-size="13" font-weight="700">BlackRock / HPS M&amp;A Model</text>
+      <text x="418" y="0" text-anchor="end" fill="#9A7B2C" class="font-mono" font-size="11" font-weight="600">$11.85B · 1,359 CELLS</text>
+      <text x="0" y="17" fill="#64748B" class="font-sans" font-size="11">ASC 805 PPA, phased synergies &amp; 3-statement consolidation</text>
     </g>
+    <line x1="22" y1="90" x2="440" y2="90" stroke="#F3F1EC" stroke-width="1" />
+
+    <!-- Row 2 -->
+    <g transform="translate(22, 110)">
+      <text x="0" y="0" fill="#0F2342" class="font-sans" font-size="13" font-weight="700">FP&amp;A 3-Statement Forecast</text>
+      <text x="418" y="0" text-anchor="end" fill="#1E3A5F" class="font-mono" font-size="11" font-weight="600">2026F–2030F MODEL</text>
+      <text x="0" y="17" fill="#64748B" class="font-sans" font-size="11">Non-circular debt revolver, PPE waterfall &amp; sensitivity matrices</text>
+    </g>
+    <line x1="22" y1="138" x2="440" y2="138" stroke="#F3F1EC" stroke-width="1" />
+
+    <!-- Row 3 -->
+    <g transform="translate(22, 158)">
+      <text x="0" y="0" fill="#0F2342" class="font-sans" font-size="13" font-weight="700">Amazon &amp; Blinkit BI Audits</text>
+      <text x="418" y="0" text-anchor="end" fill="#14532D" class="font-mono" font-size="11" font-weight="600">136,500+ RECORDS</text>
+      <text x="0" y="17" fill="#64748B" class="font-sans" font-size="11">Python ETL, MySQL CTEs/Window functions &amp; Power BI DAX</text>
+    </g>
+    <line x1="22" y1="186" x2="440" y2="186" stroke="#F3F1EC" stroke-width="1" />
+
+    <!-- Row 4 -->
+    <g transform="translate(22, 206)">
+      <text x="0" y="0" fill="#0F2342" class="font-sans" font-size="13" font-weight="700">Lucidity &amp; Portfolio ML Engines</text>
+      <text x="418" y="0" text-anchor="end" fill="#1E3A5F" class="font-mono" font-size="11" font-weight="600">QUANT · ML · LLMS</text>
+      <text x="0" y="17" fill="#64748B" class="font-sans" font-size="11">VaR, Sharpe, Monte Carlo, Random Forest &amp; Ollama / Groq AI</text>
+    </g>
+
+    <!-- Footer Strip -->
+    <rect x="0" y="232" width="462" height="32" rx="10" fill="#F3F1EC" />
+    <rect x="0" y="232" width="462" height="10" fill="#F3F1EC" />
+    <text x="22" y="252" fill="#475569" class="font-mono" font-size="10" font-weight="600">STACK:  SQL  ·  Power BI (DAX)  ·  Python  ·  Excel  ·  Scikit-Learn  ·  LLMs</text>
   </g>
 </svg>
